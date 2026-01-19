@@ -1,0 +1,50 @@
+<h2 mat-dialog-title>User</h2>
+
+<mat-dialog-content>
+
+  <mat-form-field class="full-width">
+    <mat-label>ID</mat-label>
+    <input
+      matInput
+      [(ngModel)]="user.id"
+      placeholder="User ID"
+      title="User ID"
+    />
+  </mat-form-field>
+
+  <mat-form-field class="full-width">
+    <mat-label>Name</mat-label>
+    <input
+      matInput
+      [(ngModel)]="user.name"
+      placeholder="User Name"
+      title="User Name"
+    />
+  </mat-form-field>
+
+  <mat-form-field class="full-width">
+    <mat-label>Type</mat-label>
+    <input
+      matInput
+      [(ngModel)]="user.type"
+      placeholder="User Type"
+      title="User Type"
+    />
+  </mat-form-field>
+
+  <mat-form-field class="full-width">
+    <mat-label>Description</mat-label>
+    <input
+      matInput
+      [(ngModel)]="user.description"
+      placeholder="User Description"
+      title="User Description"
+    />
+  </mat-form-field>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary" type="button" (click)="save()">Save</button>
+</mat-dialog-actions>

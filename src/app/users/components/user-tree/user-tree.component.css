@@ -1,0 +1,21 @@
+.tree {
+  font-size: 13px;
+}
+
+.mat-tree-node {
+  min-height: 32px;
+  align-items: center;
+}
+
+.node-label {
+  cursor: pointer;
+  margin-left: 6px;
+}
+
+.node-label:hover {
+  text-decoration: underline;
+}
+
+.tree-invisible {
+  display: none;
+}

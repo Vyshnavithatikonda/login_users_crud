@@ -1,0 +1,149 @@
+/* ===================== BASE TABLE ===================== */
+table {
+  width: 100%;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th {
+  background: #f3f4f6;
+  font-weight: 600;
+  color: #374151;
+}
+
+td,
+th {
+  padding: 8px 12px;
+}
+
+tr.mat-row:hover {
+  background: #f9fafb;
+}
+
+/* ===================== COLUMN ALIGNMENT ===================== */
+th.mat-header-cell.c-select,
+td.mat-cell.c-select {
+  text-align: center;
+  width: 48px;
+}
+
+th.mat-header-cell.c-id,
+td.mat-cell.c-id {
+  text-align: right;
+  width: 140px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+th.mat-header-cell.c-text,
+td.mat-cell.c-text {
+  text-align: left;
+}
+
+th.mat-header-cell.c-actions,
+td.mat-cell.c-actions {
+  text-align: right;
+  width: 96px;
+  white-space: nowrap;
+}
+
+td.mat-cell.c-actions button.mat-icon-button {
+  margin-left: 4px;
+}
+
+/* ===================== TOOLBAR ===================== */
+.table-toolbar {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 6px 12px;
+  margin-bottom: 12px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* ===================== SEARCH FIELD (FINAL) ===================== */
+/* ===== TOOLBAR FIX ===== */
+.table-toolbar {
+  display: flex;
+  align-items: center; /* 🔴 THIS FIXES THE STRETCH */
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 6px 12px;
+  margin-bottom: 12px;
+}
+
+/* ===== SEARCH FIELD (FINAL, FINAL FIX) ===== */
+.search-field {
+  width: 280px;
+  margin-right: 12px;
+  align-self: center; /* 🔴 PREVENT FLEX STRETCH */
+}
+
+/* Lock height at MDC root */
+.search-field .mat-mdc-text-field-wrapper,
+.search-field .mdc-text-field {
+  height: 36px !important;
+  min-height: 36px !important;
+}
+
+/* Center content */
+.search-field .mat-mdc-form-field-infix {
+  padding: 0 8px !important;
+  min-height: 36px !important;
+  display: flex;
+  align-items: center;
+}
+
+/* Input */
+.search-field input {
+  font-size: 13px;
+  height: 36px;
+  line-height: 36px;
+}
+
+/* Label */
+.search-field .mat-mdc-floating-label {
+  font-size: 12px;
+  top: 18px !important;
+}
+
+/* Icon */
+.search-field mat-icon {
+  font-size: 18px;
+  margin-right: 6px;
+  color: #6b7280;
+}
+
+/* Outline thickness */
+.search-field .mdc-notched-outline__leading,
+.search-field .mdc-notched-outline__notch,
+.search-field .mdc-notched-outline__trailing {
+  border-width: 1px !important;
+}
+.viewport {
+  height: 520px;
+  width: 100%;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table th,
+.users-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.users-table thead {
+  position: sticky;
+  top: 0;
+  background: #f9fafb;
+  z-index: 1;
+}

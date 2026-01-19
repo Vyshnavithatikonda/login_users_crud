@@ -1,0 +1,71 @@
+<!-- ===== LOADER ===== -->
+<div class="loader" *ngIf="loading$ | async">
+  <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+  <span>Loading data...</span>
+</div>
+
+<!-- ===== TOOLBAR ===== -->
+<mat-toolbar class="table-toolbar">
+  <span>Users</span>
+  <span class="spacer"></span>
+
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search users</mat-label>
+    <input
+      matInput
+      type="text"
+      placeholder="Search users"
+      (keyup)="applyFilter($event)"
+    />
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="add()">
+    Add User
+  </button>
+</mat-toolbar>
+
+<!-- ===== TABLE HEADER ===== -->
+<table class="users-table">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Node ID</th>
+      <th>Node Name</th>
+      <th>Node Type</th>
+      <th>Description</th>
+      <th></th>
+    </tr>
+  </thead>
+</table>
+
+<!-- ===== VIRTUAL SCROLL BODY ===== -->
+<cdk-virtual-scroll-viewport
+  class="viewport"
+  itemSize="48">
+
+  <table class="users-table">
+    <tbody>
+      <tr *cdkVirtualFor="let u of filteredUsers()">
+        <td><mat-checkbox></mat-checkbox></td>
+        <td>{{ u.id }}</td>
+        <td>{{ u.name }}</td>
+        <td>{{ u.type }}</td>
+        <td>{{ u.description }}</td>
+        <td>
+          <button mat-icon-button (click)="edit(u)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="delete(u.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</cdk-virtual-scroll-viewport>
+
+<!-- ===== EMPTY STATE ===== -->
+<p *ngIf="!filteredUsers().length && !(loading$ | async)" class="empty">
+  No users available
+</p>

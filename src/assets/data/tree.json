@@ -1,0 +1,26 @@
+[
+  {
+    "id": "all",
+    "name": "All",
+    "children": [
+      {
+        "id": "group_1",
+        "name": "Group 1",
+        "children": [
+          {
+            "id": "sub_ne_1",
+            "name": "Sub group NE_1"
+          },
+          {
+            "id": "sub_ne_2",
+            "name": "Sub group NE_2"
+          }
+        ]
+      },
+      {
+        "id": "group_2",
+        "name": "Group 2"
+      }
+    ]
+  }
+]

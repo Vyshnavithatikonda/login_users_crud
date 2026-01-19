@@ -1,0 +1,30 @@
+[
+  {
+    "id": "T300_001",
+    "name": "Node 1",
+    "description": "Sample text",
+    "type": "Transponder",
+    "parentGroupId": "sub_ne_1"
+  },
+  {
+    "id": "T300_002",
+    "name": "Node 2",
+    "description": "Sample text",
+    "type": "Transponder",
+    "parentGroupId": "sub_ne_1"
+  },
+  {
+    "id": "T300_003",
+    "name": "Node 3",
+    "description": "Sample text",
+    "type": "Roadm",
+    "parentGroupId": "sub_ne_2"
+  },
+  {
+    "id": "T300_004",
+    "name": "Node 4",
+    "description": "Sample text",
+    "type": "Roadm",
+    "parentGroupId": "group_2"
+  }
+]

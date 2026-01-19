@@ -1,0 +1,44 @@
+<mat-tree
+  [dataSource]="dataSource"
+  [treeControl]="treeControl"
+  class="tree"
+>
+
+  <!-- LEAF NODE -->
+  <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+    <mat-checkbox></mat-checkbox>
+    <span class="node-label" (click)="selectNode(node)">
+      {{ node.name }}
+    </span>
+  </mat-tree-node>
+
+  <!-- EXPANDABLE NODE -->
+  <mat-nested-tree-node *matTreeNodeDef="let node; when: hasChild">
+
+    <div class="mat-tree-node">
+      <button
+        mat-icon-button
+        matTreeNodeToggle
+        type="button"
+        [attr.aria-label]="'Toggle ' + node.name"
+      >
+        <mat-icon>
+          {{ treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right' }}
+        </mat-icon>
+      </button>
+
+      <mat-checkbox></mat-checkbox>
+
+      <span class="node-label" (click)="selectNode(node)">
+        {{ node.name }}
+      </span>
+    </div>
+
+    <!-- 👇 THIS CONTROLS VISIBILITY -->
+    <div [class.tree-invisible]="!treeControl.isExpanded(node)">
+      <ng-container matTreeNodeOutlet></ng-container>
+    </div>
+
+  </mat-nested-tree-node>
+
+</mat-tree>

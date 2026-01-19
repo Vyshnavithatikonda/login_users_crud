@@ -1,0 +1,52 @@
+/* Enterprise baseline */
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --border: #e6e8ef;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #3f51b5;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Roboto, Arial, sans-serif;
+}
+/* ===== Density Variables ===== */
+:root {
+  --row-h: 44px;
+  --cell-py: 10px;
+  --cell-px: 12px;
+  --header-py: 10px;
+}
+
+/* Comfortable (default) */
+.density-comfortable {
+  --row-h: 44px;
+  --cell-py: 10px;
+  --cell-px: 12px;
+  --header-py: 10px;
+}
+
+/* Compact */
+.density-compact {
+  --row-h: 32px;
+  --cell-py: 6px;
+  --cell-px: 10px;
+  --header-py: 6px;
+}
+
+/* Apply variables */
+table .mat-row,
+table .mat-header-row {
+  height: var(--row-h);
+}
+
+td.mat-cell {
+  padding: var(--cell-py) var(--cell-px);
+}
+
+th.mat-header-cell {
+  padding: var(--header-py) var(--cell-px);
+}
